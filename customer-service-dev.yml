@@ -3,7 +3,7 @@ spring:
     name: customer-service
 
   datasource:
-    url: jdbc:postgresql://postgres-customer:5432/customerdb
+    url: jdbc:postgresql://localhost:5432/customerdb
     username: postgres
     password: root
 
