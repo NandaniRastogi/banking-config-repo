@@ -7,6 +7,9 @@ spring:
     redis:
       host: localhost
       port: 6379
+      repositories:
+        type: none
+
 
   # ==========================================
   # MAIL CONFIGURATION
