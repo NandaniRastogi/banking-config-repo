@@ -73,7 +73,7 @@ spring:
         - id: customer-service
           uri: lb://customer-service
           predicates:
-            - Path=/api/kyc/**
+            - Path=/api/kyc/**,/api/customer/**
           filters:
             - name: RequestRateLimiter
               args:
