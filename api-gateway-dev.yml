@@ -1,3 +1,4 @@
+
 server:
   port: 8081
 
@@ -18,8 +19,31 @@ spring:
 
   cloud:
     gateway:
+
+      # ==========================================
+      # GLOBAL CORS CONFIGURATION
+      # ==========================================
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: false
+
+      # ==========================================
+      # GATEWAY ROUTES
+      # ==========================================
       routes:
-       
 
         # ==========================================
         # ACCOUNT SERVICE
@@ -67,6 +91,7 @@ spring:
                 redis-rate-limiter.replenishRate: 5
                 redis-rate-limiter.burstCapacity: 10
                 redis-rate-limiter.requestedTokens: 1
+
         # ==========================================
         # CUSTOMER SERVICE (KYC)
         # ==========================================
@@ -79,7 +104,7 @@ spring:
               args:
                 redis-rate-limiter.replenishRate: 5
                 redis-rate-limiter.burstCapacity: 10
-                redis-rate-limiter.requestedTokens: 1        
+                redis-rate-limiter.requestedTokens: 1
 
 # ==========================================
 # EUREKA CLIENT
